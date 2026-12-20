@@ -1,0 +1,78 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Cortex-Debug: CMSIS-DAP/DAPLink (OpenOCD)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/new_sentry.elf",
+            "device": "STM32F407IG",
+            "interface": "swd",
+            "svdFile": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/STMicroelectronics_CMSIS_SVD/STM32F407.svd",
+            "serverpath": "D:/xpack-openocd-0.12.0-7/bin/openocd.exe",
+            "searchDir": [
+                "D:/xpack-openocd-0.12.0-7/openocd/scripts"
+            ],
+            "configFiles": [
+                "${workspaceFolder}/openocd_cmsis_dap_stm32f407.cfg"
+            ],
+            "armToolchainPath": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/GNU-tools-for-STM32/bin",
+            "gdbPath": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "raw",
+            "preLaunchTask": "构建 (Debug)"
+        },
+        {
+            "name": "Cortex-Debug: J-Link SWD (含 RTT)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "jlink",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/new_sentry.elf",
+            "device": "STM32F407IG",
+            "interface": "swd",
+            "svdFile": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/STMicroelectronics_CMSIS_SVD/STM32F407.svd",
+            "serverpath": "C:/Program Files/SEGGER/JLink_V936/JLinkGDBServerCL.exe",
+            "armToolchainPath": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/GNU-tools-for-STM32/bin",
+            "gdbPath": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+            "serverArgs": [
+                "-speed",
+                "4000"
+            ],
+            "rttConfig": {
+                "enabled": true,
+                "address": "auto",
+                "decoders": [
+                    {
+                        "label": "RTT Console",
+                        "port": 0,
+                        "type": "console"
+                    }
+                ]
+            },
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "raw",
+            "preLaunchTask": "构建 (Debug)"
+        },
+        {
+            "name": "Cortex-Debug: ST-Link (STM32CubeCLT)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "stlink",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/new_sentry.elf",
+            "device": "STM32F407IG",
+            "interface": "swd",
+            "svdFile": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/STMicroelectronics_CMSIS_SVD/STM32F407.svd",
+            "serverpath": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/STLink-gdb-server/bin/ST-LINK_gdbserver.exe",
+            "stm32cubeprogrammer": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/STM32CubeProgrammer/bin",
+            "armToolchainPath": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/GNU-tools-for-STM32/bin",
+            "gdbPath": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "raw",
+            "preLaunchTask": "构建 (Debug)"
+        }
+    ]
+}

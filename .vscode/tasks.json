@@ -1,0 +1,119 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+            "PATH": "D:\\ST\\cubeclt\\STM32CubeCLT_1.21.0\\CMake\\bin;D:\\ST\\cubeclt\\STM32CubeCLT_1.21.0\\Ninja\\bin;D:\\ST\\cubeclt\\STM32CubeCLT_1.21.0\\GNU-tools-for-STM32\\bin;${env:PATH}"
+        }
+    },
+    "tasks": [
+        {
+            "label": "配置 (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "Debug"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "构建 (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "Debug"
+            ],
+            "dependsOn": "配置 (Debug)",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "配置 (Release)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "Release"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "构建 (Release)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "Release"
+            ],
+            "dependsOn": "配置 (Release)",
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "烧录 (CMSIS-DAP / OpenOCD)",
+            "type": "shell",
+            "command": "D:/xpack-openocd-0.12.0-7/bin/openocd.exe",
+            "args": [
+                "-s",
+                "D:/xpack-openocd-0.12.0-7/openocd/scripts",
+                "-f",
+                "openocd_cmsis_dap_stm32f407.cfg",
+                "-c",
+                "program build/Debug/new_sentry.elf verify reset exit"
+            ],
+            "dependsOn": "构建 (Debug)",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "烧录 (ST-Link / CubeProgrammer)",
+            "type": "shell",
+            "command": "D:/ST/cubeclt/STM32CubeCLT_1.21.0/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c",
+                "port=SWD",
+                "reset=SWrst",
+                "-w",
+                "build/Debug/new_sentry.elf",
+                "-v",
+                "-rst"
+            ],
+            "dependsOn": "构建 (Debug)",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ]
+}

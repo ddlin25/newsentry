@@ -1,0 +1,36 @@
+# CMake & build outputs
+build/
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+CMakeUserPresets.json
+cmake-build-*/
+
+# Compiler / linker artifacts
+*.o
+*.obj
+*.d
+*.su
+*.map
+*.elf
+*.bin
+*.hex
+*.list
+
+# Cache & editor temp files
+.cache/
+.settings/
+.idea/
+*.bak
+*.tmp
+*~
+.DS_Store
+Thumbs.db
