@@ -42,6 +42,11 @@ typedef struct {
 err_t chassis_control_init(void);
 
 /**
+ * @brief 初始化底盘速度环 PID 与运动学参数（在 chassis_task 启动时调用）
+ */
+void chassis_speed_pid_init(void);
+
+/**
  * @brief 获取已注册的底盘电机实例（索引越界返回 NULL）
  */
 dj_motor_t *chassis_get_motor(chassis_motor_index_e index);

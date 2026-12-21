@@ -100,7 +100,7 @@ osThreadId_t chassisHandle;
 const osThreadAttr_t chassis_attributes = {
   .name = "chassis",
   .stack_size = 1024 * 4,
-  .priority = (osPriority_t) osPriorityLow,
+  .priority = (osPriority_t) osPriorityNormal,
 };
 /* Definitions for shoot */
 osThreadId_t shootHandle;

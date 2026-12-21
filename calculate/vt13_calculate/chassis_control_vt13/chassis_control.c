@@ -54,6 +54,10 @@ err_t chassis_control_init(void) {
   return OK;
 }
 
+void chassis_speed_pid_init(void) {
+  /* TODO: 后续实现 VT13 底盘速度环 PID 与动力学初始化。 */
+}
+
 dj_motor_t *chassis_get_motor(chassis_motor_index_e index) {
   if ((uint32_t)index >= (uint32_t)CHASSIS_MOTOR_COUNT) {
     return NULL;
