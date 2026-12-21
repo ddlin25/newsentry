@@ -173,7 +173,6 @@ void vision_task(void *argument) {
            (unsigned)VISION_TX_PERIOD_MS, (unsigned)VISION_OFFLINE_TIMEOUT_MS);
 
   uint32_t next_tx_ms = HAL_GetTick();
-  uint32_t last_tx_err_log_ms = 0u;
   uint32_t last_status_log_ms = 0u;
   bool status_logged = false;
   bool usb_connected_prev = false;
@@ -207,15 +206,11 @@ void vision_task(void *argument) {
 
     if (usb_connected) {
       status = Vision_Send(vision, &tx_data);
-      const uint32_t tx_done_ms = HAL_GetTick();
-      if ((status != OK) &&
-          ((status != last_tx_error) ||
-           ((uint32_t)(tx_done_ms - last_tx_err_log_ms) >=
-            VISION_LOG_PERIOD_MS))) {
+      if ((status != OK) && (status != last_tx_error)) {
         LOG_WARN("视觉任务", "USB CDC 视觉帧发送失败，错误码=%d", (int)status);
         last_tx_error = status;
-        last_tx_err_log_ms = tx_done_ms;
-      } else if (status == OK) {
+      } else if ((status == OK) && (last_tx_error != OK)) {
+        LOG_INFO("视觉任务", "USB CDC 视觉帧发送恢复正常");
         last_tx_error = OK;
       }
     }

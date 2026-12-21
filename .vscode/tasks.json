@@ -114,6 +114,25 @@
                 "reveal": "always",
                 "panel": "shared"
             }
+        },
+        {
+            "label": "烧录 (Wi-Fi XRDAP / OpenOCD)",
+            "type": "shell",
+            "command": "C:/Users/l/AppData/Roaming/Code/User/globalStorage/bakesheep.emberprobe/emberprobe/openocd-win32-x64-d5f3cc004c4d6b9f47a0a9c5b262cba4b5207e641fefb92440985172ea65bba5/bin/openocd.exe",
+            "args": [
+                "-s",
+                "C:/Users/l/AppData/Roaming/Code/User/globalStorage/bakesheep.emberprobe/emberprobe/openocd-win32-x64-d5f3cc004c4d6b9f47a0a9c5b262cba4b5207e641fefb92440985172ea65bba5/openocd/scripts",
+                "-f",
+                "openocd_cmsis_dap_wifi_stm32f407.cfg",
+                "-c",
+                "program build/Debug/new_sentry.elf verify reset exit"
+            ],
+            "dependsOn": "构建 (Debug)",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
         }
     ]
 }
